@@ -1,0 +1,70 @@
+# FastTest
+
+## English version
+
+> Lightweight, setting-agnostic, and narrative tabletop RPG (TTRPG) system that eliminates unnecessary bookkeeping (no hit points, armor tracking, or tables), speeds up character creation to a few minutes, and allows reading check outcomes directly from a d10 and d6 roll.
+
+### Core System Assumptions
+- **Universality:** The mechanics fit any world and genre (fantasy, sci-fi, modern).
+- **Zero bookkeeping:** Instead of hit points (HP), descriptive wounds are used, and NPCs can be treated solely as a pool of modifiers (penalty dice) for player checks.
+- **Instant outcome reading:** No math or lookup tables — the dice roll immediately determines success/failure as well as the degree of complication.
+- **Fast character creation:** No random rolling; distributing a fixed point pool takes just a few minutes.
+
+### Check Mechanics (d10 + d6)
+- **Chance:** The sum of the relevant Attribute and Skill (ranging from 1 to 9).
+- **d10 (did it succeed?):** Rolling equal to or under Chance (roll-under) means success ("Yes"), while a higher result means failure ("No").
+- **d6 (how much?):**
+  - `6`: Major / critical result ("Yes/No, and…").
+  - `4–5`: Standard success or failure ("Yes" / "No").
+  - `1–3`: Minor result ("Yes/No, but…").
+- **Bonus and penalty dice:** Traits, advantages, and difficulties add extra dice (d10 or d6 — chosen by the player). Bonus and penalty dice cancel each other out. After rolling, the player selects one d10 and one d6 (the most favorable results for bonus dice, the least favorable for penalty dice).
+
+### Character Creation
+- **Attributes (4):** Physique, Dexterity, Mind, Spirit. Each takes a value from 3 to 7 (20 points total to distribute).
+- **Skills (6):** E.g., Combat, Athletics, Culture, Technology, Nature, Magic, Gear. They take values from -2 to +2 (the sum of all skills must equal 0). They are not tested independently, but modify the chosen Attribute.
+- **Traits (3 pts, max 2 pts per trait):** Character concept/profession (e.g., Knight, Petty Thief) and specific abilities (e.g., archery, stealth). An extra 4th point can be gained by taking a Flaw.
+
+### Combat, Wounds, and Magic
+- **Opponents (NPCs):** Described solely using traits rated in difficulty dice (e.g., *swordsman 4d*, *agile 2d*), which act as penalty dice for the player.
+- **Wounds:** Depend on the weapon (light, one-handed, heavy) and the check result. Categories: scratch, light, heavy (requires a consciousness check), lethal (Physique check or death). Each wound adds a penalty die to subsequent checks.
+- **Magic (optional rules):** No rigid spell list — magic works like a regular check (Spirit or Mind + relevant Skill, usually with 2–3 penalty dice). Optionally, a degrading Magic Resource Die (from d12 down to d4) is used.
+
+### Resources and Documentation
+- [FastTest English Rules (Web)](https://fast-test.pl): Complete online ruleset in English, covering combat, magic, character creation, and a sample bestiary.
+- [FastTest Polish Rules (Web)](https://fast-test.pl): Original complete online ruleset in Polish.
+- [FastTest Character Sheet (Color PDF)](https://fast-test.pl): Downloadable and printable character sheet in full color.
+- [FastTest Character Sheet (B&W PDF)](https://fast-test.pl): Printer-friendly black-and-white character sheet.
+
+## Wersja polska
+
+> Lekka, uniwersalna i narracyjna mechanika do gier fabularnych (RPG), która eliminuje zbędną buchalterię (brak punktów życia, pancerza czy tabel), przyspiesza tworzenie postaci do kilku minut i pozwala odczytywać wynik testu bezpośrednio z rzutu kośćmi K10 oraz K6.
+
+### Główne założenia systemu
+- **Uniwersalność:** Mechanika pasuje do każdego świata i konwencji (fantasy, sci-fi, współczesność).
+- **Brak buchalterii:** Zamiast punktów wytrzymałości (HP) stosuje się opisowe rany, a NPC-e mogą być traktowani wyłącznie jako zestaw modyfikatorów (kości karnych) do testów graczy.
+- **Natychmiastowy odczyt wyniku:** Brak matematyki i tabelek – wynik rzutu kośćmi od razu określa sukces/porażkę oraz stopień komplikacji.
+- **Szybkie tworzenie postaci:** Brak losowania, rozdział stałej puli punktów zajmuje kilka minut.
+
+### Mechanika testów (K10 + K6)
+- **Szansa:** Suma odpowiedniej Cechy i Umiejętności (zakres od 1 do 9).
+- **Kość K10 (czy się udało?):** Rzut poniżej lub równy Szansie (roll-under) oznacza sukces („Tak”), wynik wyższy oznacza porażkę („Nie”).
+- **Kość K6 (jak bardzo?):** 
+  - `6`: Wynik znaczący / krytyczny („Tak/Nie i jeszcze…”).
+  - `4–5`: Zwykły sukces lub porażka („Tak” / „Nie”).
+  - `1–3`: Wynik pomniejszy („Tak/Nie, ale…”).
+- **Kości bonusowe i karne:** Za wyróżniki, przewagi i trudności dokłada się dodatkowe kości (K10 lub K6 – wybiera gracz). Kości bonusowe i karne znoszą się wzajemnie. Po rzucie gracz wybiera po jednej kości K10 i K6 (najkorzystniejsze przy bonusach, najmniej korzystne przy karach).
+
+### Tworzenie postaci
+- **Cechy (4):** Budowa, Zręczność, Umysł, Duch. Każda przyjmuje wartość od 3 do 7 (łącznie 20 punktów do rozdzielenia).
+- **Umiejętności (6):** Np. Walka, Sprawność, Kultura, Technika, Przyroda, Magia, Ekwipunek. Przyjmują wartości od -2 do +2 (suma wszystkich musi wynieść 0). Nie są testowane samodzielnie, lecz modyfikują wybraną Cechę.
+- **Wyróżniki (3 pkt, max 2 pkt na jeden):** Koncepcja/profesja postaci (np. Rycerz, Złodziejaszek) oraz konkretne zdolności (np. łucznictwo, skradanie). Dodatkowy 4. punkt można zdobyć, biorąc Wadę.
+
+### Walka, rany i magia
+- **Przeciwnicy (NPC):** Opisywani tylko za pomocą wyróżników w kostkach trudności (np. *szermierz 4k*, *zwinny 2k*), które stanowią kości karne dla gracza.
+- **Rany:** Zależą od broni (lekka, ręczna, ciężka) i wyniku testu. Kategorie: draśnięcie, lekka, ciężka (wymaga testu przytomności), śmiertelna (test Budowy albo śmierć). Każda rana dodaje karną kość do kolejnych testów.
+- **Magia (zasady opcjonalne):** Brak sztywnej listy czarów – magia działa jak zwykły test (Duch lub Umysł + odpowiednia Umiejętność, zwykle z 2–3 kośćmi karnymi). Opcjonalnie stosuje się malejącą Kość Zasobu Magii (od K12 do K4).
+
+### Zasoby i dokumentacja
+- [Strona główna i pełne zasady FastTest](https://fast-test.pl): Kompletny podręcznik online, zasady walki, magii, tworzenia postaci oraz przykładowy bestiariusz.
+- [Karta postaci FastTest (kolorowa)](https://fast-test.pl/karta_fasttest_kolorowa.pdf): Karta postaci do pobrania i wydruku w wersji kolorowej.
+- [Karta postaci FastTest (czarno-biała)](https://fast-test.pl/karta_fasttest_czarno-biala.pdf): Karta postaci do pobrania w wersji ekonomicznej do druku.

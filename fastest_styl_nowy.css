@@ -1,40 +1,36 @@
 /*----------------------------- SPIS TREŚCI -------------------------------
 
-  1. OGÓLNE ZMIENNE, CZCIONKI I DEKLARACJE KOLORÓW
+  1. ZMIENNE, CZCIONKI I DEKLARACJE KOLORÓW
      - import czcionek
      - zmienne kolorów i rozmiarów (:root)
 
-  2. RESET CSS
-     - podstawowe ustawienia html, body, linków (a)
+  2. RESET CSS I USTAWIENIA BAZOWE
+     - globalny box-sizing, podstawowe ustawienia html, body, linków (a)
+     - klasy pomocnicze (#last, .clearleft)
 
-  3. OGÓLNY UKŁAD STRONY (LAYOUT I STRUKTURA)
-     - tło strony (body)
+  3. OGÓLNY UKŁAD STRONY (LAYOUT)
      - główny kontener treści (#mainDiv, section)
      - układ nagłówka (header, #flexcontainer, #miniflex)
      - układ stopki (footer)
 
-  4. WYGLĄD POSZCZEGÓLNYCH ELEMENTÓW ZAWARTOŚCI
-     - typografia bazowa (body)
-     - dzielenie wyrazów i łamanie tekstu (hyphens, orphans, widows)
-     - nagłówki (header h1, header p, h2, h3, h4)
-     - akapity, cytaty i inicjały (p, .cytat, #podpis, .inicjal, #kosteczki)
+  4. WYGLĄD POSZCZEGÓLNYCH ELEMENTÓW ZAWARTOŚCI (TYPOGRAFIA I DETALE)
+     - dzielenie wyrazów i kontrola łamania tekstu
+     - nagłówki (header h1, h2, h3, h4)
+     - akapity, cytaty i inicjały (header p, p, .cytat, #podpis, .inicjal, #kosteczki)
      - listy i wypunktowania (ul, li)
-     - obrazy w treści (img)
-     - tabelki (table)
-     - wygląd linków i podpisu w stopce (footer)
+     - ilustracje w treści (img)
+     - tabele (table)
+     - rozwijane sekcje (details, summary)
 
-  5. KOMPONENTY SPECJALNE (KARTY NPC I POTWORÓW)
+  5. KOMPONENTY SPECJALNE (KARTY NPC, POTWORÓW I PRZYCISK POWROTU)
      - kontener zbiorczy (.obejma)
      - wspólny wygląd kart NPC i potworów (.npc, .monsterek)
      - układ wnętrza kart (obrazek i lista)
-
-  6. ELEMENTY INTERAKTYWNE I KLASY POMOCNICZE
      - przycisk powrotu na górę strony (#myBtn)
-     - klasy czyszczące opływanie (#last, .clearleft)
 
-  7. RESPONSYWNOŚĆ (MEDIA QUERIES)
-     - breakpointy: 1000px, 800px, 420px
-
+  6. RESPONSYWNOŚĆ (MEDIA QUERIES)
+     - breakpointy: 1000px, 800px, 600px, 420px
+-------------------------------------------------------------------------*/
 
 
 /*===========================================================================
@@ -42,7 +38,7 @@
 ===========================================================================*/
 
 /*----------------------- import czcionek -----------------------*/
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Tagesschrift&family=UnifrakturCook:wght@700&display=swap');
 
 /*----------------------- zmienne kolorów i rozmiarów -----------------------*/
 :root {
@@ -51,17 +47,15 @@
     --bezowa-tinta: #FEF3E2;
     --rozwodniona-tinta: #FEF8ED;
     --ceglasty: #D47358;
-    --main_text: black;
-    --nabialym: black;
+    --tekst-glowny: #000000;
 
     /* paleta półprzezroczysta */
-    --bezowy-75: rgba(255, 228, 184, 0.50);
-    --bezowa-tinta-75: rgba(254, 243, 226, 0.50);
-    --rozwodniona-tinta-75: rgba(254, 248, 237, 0.50);
+    --bezowy-50: rgba(255, 228, 184, 0.50);
+    --bezowa-tinta-50: rgba(254, 243, 226, 0.50);
+    --rozwodniona-tinta-50: rgba(254, 248, 237, 0.50);
     --ceglasty-75: rgba(212, 115, 88, 0.75);
-    --main_text-75: rgba(0, 0, 0, 0.75);
-    --nabialym-75: rgba(0, 0, 0, 0.75);
-    --bialy-75: rgba(255, 255, 255, 0.50);
+    --tekst-glowny-75: rgba(0, 0, 0, 0.75);
+    --bialy-50: rgba(255, 255, 255, 0.50);
 
     /* rozmiary bazowe */
     --heading-font-size: 3em;
@@ -73,18 +67,21 @@
 ===========================================================================*/
 
 /*----------------------- reset css -----------------------*/
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 html {
     font-size: 20px;
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    padding: 0;
+    padding: 50vh 0 0 0;
     min-height: 100vh;
-    box-sizing: border-box;
-    background-color: var(--bezowa-tinta) !important;
-    background: url("papier_tlo.jpg") repeat;
-    color: var(--main_text);
+    background: var(--bezowa-tinta) url("papier_tlo.jpg") repeat;
+    color: var(--tekst-glowny);
     font-family: Calibri, Arial, sans-serif;
     font-size: 1.1rem;
     line-height: 1.5;
@@ -92,7 +89,7 @@ body {
 
 a {
     text-decoration: none;
-    color: black;
+    color: var(--tekst-glowny);
 }
 
 /*----------------------- klasy pomocnicze (czyszczenie opływania) -----------------------*/
@@ -127,50 +124,124 @@ div#mainDiv section:nth-of-type(odd) {
 }
 
 div#mainDiv section:nth-of-type(even) {
-    background: var(--bezowa-tinta-75);
+    background: var(--bezowa-tinta-50);
 }
 
-/*----------------------- nagłówek (header) -----------------------*/
+/*----------------------- nagłówek (0 JS: fixed + scroll-timeline + powrót na szczyt) -----------------------*/
+@keyframes header-shrink {
+    0% {
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+    100% {
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+}
+
+@keyframes flex-shrink {
+    0% {
+        height: 50vh;
+        padding: 0;
+    }
+    100% {
+        height: 2.35rem;
+        padding: 0.25rem 0;
+    }
+}
+
+@keyframes logo-shrink {
+    0% {
+        height: clamp(4rem, 13vw, 7.6rem);
+        transform: translateY(0.9em);
+    }
+    100% {
+        height: 2.65rem;
+        transform: translateY(0.35rem);
+    }
+}
+
+@keyframes h1-shrink {
+    0% {
+        font-size: clamp(2rem, 6vw, 4rem);
+        line-height: 1;
+    }
+    100% {
+        font-size: 1.85rem;
+        line-height: 1;
+    }
+}
+
+@keyframes subtitle-hide {
+    0% {
+        opacity: 1;
+        max-height: 3rem;
+        margin-top: 0;
+        margin-bottom: 0.5em;
+    }
+    100% {
+        opacity: 0;
+        max-height: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+
 header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
     display: block;
+    overflow: visible;
     padding: 0;
     margin: 0 auto;
     background: url("tlo_czolo.jpg") right center/cover no-repeat;
+    animation: header-shrink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 180px;
 }
 
-header div#flexcontainer {
-    min-height: 50vh;
+header a#flexcontainer {
+    height: 50vh;
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    overflow: visible;
     margin: 0 auto;
     max-width: 900px;
     padding: 0;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    animation: flex-shrink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 180px;
 }
 
 div#miniflex {
     display: flex;
     flex-direction: column;
+    justify-content: center;
 }
 
-header .header-content {
-    display: block;
-    padding: 0;
-    width: 100%;
-    margin: 0 auto;
-    max-width: 900px;
-}
-
-header div img {
-    height: auto;
-    max-width: 20%;
+header a#flexcontainer > img {
+    float: none;
+    align-self: center;
+    transform: translateY(0.9em);
+    height: clamp(4rem, 13vw, 7.6rem);
+    width: auto;
+    max-width: 24%;
+    object-fit: contain;
     margin: 0;
     padding: 0;
+    animation: logo-shrink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 180px;
 }
 
 /*----------------------- stopka (footer) -----------------------*/
 footer {
-    background-color: var(--bezowy-75);
+    background-color: var(--bezowy-50);
     text-align: center;
     padding-top: 0.5em;
     padding-bottom: 0.5em;
@@ -227,9 +298,12 @@ header h1 {
     text-align: left;
     color: var(--bezowa-tinta);
     background: none;
-    border: none !important;
+    border: none;
     line-height: 1;
-    font-family: "Pirata One", system-ui !important;
+    font-family: "Pirata One", system-ui;
+    animation: h1-shrink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 180px;
 }
 
 header h1::first-letter {
@@ -237,9 +311,9 @@ header h1::first-letter {
 }
 
 h2 {
-    background-color: var(--bezowy-75);
+    background-color: var(--bezowy-50);
     padding: 0.1em 0.2em 0 0.2em;
-    font-family: "Pirata One", system-ui !important;
+    font-family: "Pirata One", system-ui;
     font-size: clamp(3rem, 6vw, 4rem);
     line-height: 0.9;
     font-weight: normal;
@@ -284,21 +358,26 @@ header p {
     text-align: left;
     color: var(--bezowa-tinta);
     line-height: 1;
-    font-family: "Tagesschrift", system-ui !important;
+    font-family: "Tagesschrift", system-ui;
+    max-height: 3rem;
+    opacity: 1;
+    overflow: hidden;
+    animation: subtitle-hide linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 140px;
 }
 
 p {
     display: block;
-    padding: 0;
-    padding-left: 0.5em;
+    padding: 0 0 0 0.5em;
     margin-top: 0;
     margin-bottom: 0.5em;
-    color: var(--main_text);
+    color: var(--tekst-glowny);
     orphans: 2;
     widows: 2;
 }
 
-div#mainDiv p:first-of-type {
+div#mainDiv > section > p:first-of-type {
     margin-top: 2em;
 }
 
@@ -306,7 +385,7 @@ p.inicjal::first-letter {
     font-family: "Pirata One", sans-serif;
     font-size: 3.2em;
     line-height: 0.9;
-    margin-top: 0.08em; /*obniżanie litery*/
+    margin-top: 0.08em;
     float: left;
     margin-right: 0.1em;
 }
@@ -328,7 +407,7 @@ p#podpis {
 p#kosteczki span {
     font-weight: 600;
     font-size: 0.7em;
-    background: var(--bialy-75);
+    background: var(--bialy-50);
     padding: 5px;
     border-radius: 50px;
     line-height: 2.5;
@@ -357,7 +436,7 @@ li::marker {
 
 /*----------------------- ilustracje w treści -----------------------*/
 img {
-    display: inline;
+    display: block;
     float: right;
     margin: 0 0 0 2em;
     max-width: 100%;
@@ -380,35 +459,25 @@ table td, table th {
     border: 2px dotted var(--ceglasty-75);
 }
 
-/*----------- details - rozwijane aakpity -------------*/
+/*----------- details - rozwijane akapity -------------*/
 summary {
-  /*list-style: none;*/
-  cursor: pointer;
-  line-height: 1.2;      /* Zapobiega rozciąganiu pudełka przez wysoką linię tekstu */
-  list-style-image: url("sciezka/do/ikony-zamkniete.svg");
-
-}
-/* Ukrywa domyślną strzałkę w przeglądarce Safari */
-summary::-webkit-details-marker {
-  /*display: none;*/
+    cursor: pointer;
+    line-height: 1.2;
 }
 
-summary h3 {
-  display: inline-block; /* Zapobiega przeskakiwaniu do nowej linii */
-  margin: 0;             /* Resetuje domyślne marginesy nagłówka */
-}
-
+summary h3,
 summary h4 {
-  margin: 0;
-  display: inline-block;
+    display: inline-block;
+    margin: 0;
 }
 
 summary + * {
-  margin-top: 0 !important; /* górny margines pierwszego akapitu wewnątrz details */
+    margin-top: 0;
 }
 
+
 /*===========================================================================
-  5. KOMPONENTY SPECJALNE (KARTY NPC, POTWORÓW I NAWIGACJA)
+  5. KOMPONENTY SPECJALNE (KARTY NPC, POTWORÓW I PRZYCISK POWROTU)
 ===========================================================================*/
 
 /*----------------------- karty postaci (NPC i potwory) -----------------------*/
@@ -428,12 +497,12 @@ div.npc, div.monsterek {
     flex-direction: row;
     justify-content: flex-start;
     align-items: flex-start;
-    background-color: var(--bialy-75);
+    background-color: var(--bialy-50);
     margin: 10px 0 20px 0;
     padding: 10px;
     border-top-left-radius: 20px;
     border-bottom-right-radius: 20px;
-    color: var(--nabialym);
+    color: var(--tekst-glowny);
 }
 
 div.monsterek {
@@ -442,7 +511,7 @@ div.monsterek {
 }
 
 div.monsterek p, div.npc p {
-    margin-top: 0.5em !important;
+    margin-top: 0.25em;
     margin-left: 10px;
     border-bottom: 2px dotted var(--ceglasty-75);
     font-style: normal;
@@ -462,6 +531,7 @@ div.npc li {
 }
 
 div.npc img, div.monsterek img {
+    float: none;
     margin: 10px;
     height: auto;
     min-height: 170px;
@@ -499,31 +569,40 @@ div.npc img, div.monsterek img {
 
 /*----------------------- tablety i mniejsze ekrany (do 1000px) -----------------------*/
 @media (max-width: 1000px) {
-    #mainDiv, div#flexcontainer {
+    #mainDiv, a#flexcontainer {
         margin-left: 5%;
         margin-right: 5%;
         width: 90%;
-    }
-
-    div.monsterek {
-        flex-direction: row;
     }
 }
 
 /*----------------------- małe tablety (do 800px) -----------------------*/
 @media (max-width: 800px) {
-#mainDiv, div#flexcontainer {
-margin-left: 2.5%;
-margin-right: 2.5%;
-width: 95%;
+    #mainDiv, a#flexcontainer {
+        margin-left: 2.5%;
+        margin-right: 2.5%;
+        width: 95%;
+    }
 }
-}
-/----------------------- smartfony (do 420px) -----------------------/
-@media (max-width: 420px) {
-div.monsterek, div.npc {
-flex-direction: column-reverse;
-}
-header div#flexcontainer {
-min-height: 33vh;
-}
+
+/*----------------------- bardzo małe ekrany / smartfony (do 540px) -----------------------*/
+@media (max-width: 540px) {
+    div.npc {
+        flex-direction: column-reverse;
+    }
+
+    div.monsterek {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    div.monsterek img {
+        align-self: center;
+        max-width: 110px;
+        min-height: 120px;
+        margin: 6px;
+    }
 }

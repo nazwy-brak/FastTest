@@ -1,7 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl-PL">
  <head>
-  <title>FastTest - narracyjna mechanika RPG</title>
+     <meta charset="UTF-8">
+     <title>FastTest - narracyjna mechanika RPG</title>
      <link rel="stylesheet" href="fastest_styl_nowy.css" />
      <link rel="icon" type="image/x-icon" href="logo_fasttest.svg">
      <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,20 +20,66 @@
 https://fonts.googleapis.com/css2?family=Alike+Angular&display=swap
 https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap
 https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap
--->
+-->    
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Game",
+      "@id": "https://fast-test.pl",
+      "name": "FastTest",
+      "alternateName": "FastTest RPG",
+      "url": "https://fast-test.pl",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "Narsilion" },
+      "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 2 },
+      "genre": ["Tabletop RPG", "Narracyjna gra fabularna", "Uniwersalna mechanika RPG"],
+      "gameItem": ["Kość K10 (roll-under)", "Kość K6 (stopniowanie wyniku)", "Karta postaci FastTest"],
+      "keywords": "mechanika RPG, prosta gra fabularna, narracyjne RPG, system RPG bez punktów życia, K10 K6 RPG",
+      "description": "Lekka, narracyjna mechanika do gier fabularnych (RPG), która ogranicza buchalterię, eliminuje punkty życia i pozwala rozstrzygać testy bezpośrednio na kościach K10 i K6 bez sprawdzania w tabelach."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fast-test.pl#faq",
+      "mainEntity": [
+        { "@type": "Question",
+          "name": "Czym jest FastTest i dla kogo jest przeznaczony?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FastTest to lekka, narracyjna i uniwersalna mechanika do gier fabularnych (RPG), którą można wykorzystać w dowolnym settingu. Została stworzona dla Mistrzów Gry i graczy, którzy chcą ograniczyć buchalterię (brak punktów wytrzymałości czy pancerza NPC), błyskawicznie tworzyć postacie i odczytywać wynik testu bezpośrednio z kości." }
+        },
+        { "@type": "Question",
+          "name": "Jak działają testy i jakich kości używa się w FastTest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Do testu używa się dwóch kości jednocześnie: K10 oraz K6. Wynik na K10 porównuje się z Szansą (suma Cechy od 3 do 7 i Umiejętności od -2 do +2, dająca zakres 1-9) — wynik równy lub mniejszy oznacza sukces (roll-under). Kość K6 określa stopień sukcesu lub porażki: 6 to wynik znaczący ('Tak/Nie i jeszcze...'), 4-5 to wynik zwykły, a 1-3 to wynik pomniejszy ('Tak/Nie, ale...')." }
+        },
+        { "@type": "Question",
+          "name": "Jak tworzy się postać w systemie FastTest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tworzenie postaci trwa kilka minut i nie wymaga losowania. Gracz rozdziela 20 punktów pomiędzy 4 Cechy (Budowa, Zręczność, Umysł, Duch) w zakresie od 3 do 7, ustala wartości 6 Umiejętności w zakresie od -2 do +2 (ich suma musi wynieść 0) oraz wybiera Wyróżniki za 3 punkty (koncepcję postaci i zdolności), mogąc zdobyć czwarty punkt za dodanie wady." }
+        },
+        { "@type": "Question",
+          "name": "Jak w FastTest rozwiązano walkę, rany i przeciwników?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Walka opiera się na rzucie przeciwstawnym lub konfrontacji z przeciwnościami, gdzie cechy wrogów (np. szermierz 4k) dodają graczowi kości karne do puli. Zamiast punktów życia stosuje się opisowe Rany (draśnięcie, lekka, ciężka, śmiertelna), których powaga zależy od rodzaju broni i wyniku testu. Każda rana dodaje kość karną do kolejnych działań." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+
 
  </head>
 <body>
 <header>
-    <div id="flexcontainer">
-        <img src="logo_fasttest.svg" alt="FastTest">
+    <a id="flexcontainer" href="#" aria-label="Powrót na górę strony">
+        <img src="logo_fasttest_roughened.svg" alt="FastTest">
         
         <div id="miniflex">
             <h1>FastTest</h1>
             <p>prosta mechanika RPG</p>
         </div>
         
-    </div>
+    </a>
 </header>
     
 <!--
@@ -529,4 +576,4 @@ window.addEventListener("resize", showVW);
     
 
 
-<html>
+</html>
