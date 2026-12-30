@@ -195,7 +195,7 @@ header {
     overflow: visible;
     padding: 0;
     margin: 0 auto;
-    background: url("tlo_czolo.jpg") right center/cover no-repeat;
+    background: #37397D url("tlo_czolo.jpg") right center/cover no-repeat; 
     animation: header-shrink linear both;
     animation-timeline: scroll(root);
     animation-range: 0px 180px;
